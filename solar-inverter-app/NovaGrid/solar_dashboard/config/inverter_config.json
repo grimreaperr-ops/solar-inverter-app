@@ -1,0 +1,87 @@
+{
+  "connection_type": "simulation",
+  "update_interval": 5,
+  "simulation_settings": {
+    "system_voltage": 48,
+    "battery_capacity": 100,
+    "max_solar_power": 5.0,
+    "max_load_power": 4.0
+  },
+  "modbus_rtu": {
+    "port": "/dev/ttyUSB0",
+    "baudrate": 9600,
+    "slave_id": 1,
+    "registers": {
+      "dc_voltage": {
+        "address": 3000,
+        "type": "uint16",
+        "scale": 0.1
+      },
+      "ac_voltage": {
+        "address": 3001,
+        "type": "uint16",
+        "scale": 0.1
+      },
+      "ac_current": {
+        "address": 3002,
+        "type": "uint16",
+        "scale": 0.01
+      },
+      "ac_power": {
+        "address": 3003,
+        "type": "uint16",
+        "scale": 1
+      },
+      "dc_power": {
+        "address": 3004,
+        "type": "uint16",
+        "scale": 1
+      },
+      "efficiency": {
+        "address": 3005,
+        "type": "uint16",
+        "scale": 0.01
+      },
+      "temperature": {
+        "address": 3006,
+        "type": "int16",
+        "scale": 0.1
+      },
+      "daily_energy": {
+        "address": 3007,
+        "type": "uint32",
+        "scale": 0.01
+      },
+      "total_energy": {
+        "address": 3009,
+        "type": "uint32",
+        "scale": 0.01
+      },
+      "status": {
+        "address": 3011,
+        "type": "uint16",
+        "scale": 1
+      }
+    }
+  },
+  "modbus_tcp": {
+    "host": "192.168.1.100",
+    "port": 502,
+    "slave_id": 1
+  },
+  "rest_api": {
+    "base_url": "",
+    "api_key": "",
+    "username": "",
+    "password": "",
+    "endpoints": {
+      "data": "/data",
+      "status": "/status",
+      "login": "/login"
+    }
+  },
+  "solaredge": {
+    "api_key": "",
+    "site_id": ""
+  }
+}
